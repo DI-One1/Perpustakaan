@@ -469,11 +469,40 @@ export default function BookDetailPage({ params }: BookDetailPageProps) {
         <header className="fixed inset-x-0 top-0 z-[75] border-b border-border bg-card/95 pt-[env(safe-area-inset-top)] shadow-xs backdrop-blur-sm md:hidden">
           <div className="mx-auto flex h-14 w-full items-center gap-4 px-4">
             <Link href="/" aria-label="Kembali ke beranda" className="flex h-11 w-9 shrink-0 items-center justify-center text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
-              <ArrowLeft className="h-6 w-6" aria-hidden="true" />
+              <ArrowLeft className="h-5 w-5" aria-hidden="true" />
             </Link>
             <h1 className="min-w-0 truncate text-base font-bold text-heading">{book?.judul}</h1>
           </div>
         </header>
+      )}
+
+      {!showCompactMobileHeader && (
+        <>
+          <Link
+            href="/"
+            aria-label="Kembali ke halaman publik"
+            className="fixed left-3 top-3 z-50 flex h-11 w-11 items-center justify-center rounded-full border border-border bg-card/95 text-foreground shadow-sm lg:hidden"
+          >
+            <ArrowLeft className="h-5 w-5" />
+          </Link>
+          <button
+            type="button"
+            onClick={handleFavoriteClick}
+            className="fixed right-3 top-3 z-50 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-border bg-card/95 text-foreground shadow-sm transition-colors hover:bg-card active:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary lg:hidden"
+            aria-label={isFavorited ? "Hapus dari favorit" : "Tambah ke favorit"}
+            aria-pressed={isFavorited}
+          >
+            <Heart
+              className={cn(
+                "h-5 w-5 transition-colors duration-200",
+                isFavorited
+                  ? "fill-pink-500 text-pink-500"
+                  : "fill-none text-muted-foreground"
+              )}
+              aria-hidden="true"
+            />
+          </button>
+        </>
       )}
 
       <main className="relative min-w-0 w-full flex-1 pb-24 md:py-8">
@@ -519,30 +548,6 @@ export default function BookDetailPage({ params }: BookDetailPageProps) {
               <div className="min-w-0 space-y-4 lg:col-span-5 xl:col-span-4">
                 <Dialog open={isCoverFullscreenOpen} onOpenChange={setIsCoverFullscreenOpen}>
                   <div className="relative left-1/2 w-[calc(100%+24px)] max-w-[440px] -translate-x-1/2 bg-muted/20 md:left-auto md:mx-auto md:w-full md:max-w-[360px] md:translate-x-0 lg:max-w-[280px] lg:overflow-hidden lg:rounded-xl lg:border lg:border-border/80 lg:shadow-md xl:max-w-[310px]">
-                    <Link
-                      href="/"
-                      aria-label="Kembali ke beranda"
-                      className="absolute left-3 top-[max(0.75rem,env(safe-area-inset-top))] z-20 flex h-11 w-11 items-center justify-center rounded-full border border-border/80 bg-card/95 text-foreground shadow-sm transition-colors hover:bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary md:hidden"
-                    >
-                      <ArrowLeft className="h-5 w-5" aria-hidden="true" />
-                    </Link>
-                    <button
-                      type="button"
-                      onClick={handleFavoriteClick}
-                      className="absolute right-[max(0.75rem,env(safe-area-inset-right))] top-[max(0.75rem,env(safe-area-inset-top))] z-20 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-border/80 bg-card/95 text-foreground shadow-sm transition-colors hover:bg-card active:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary md:hidden"
-                      aria-label={isFavorited ? "Hapus dari favorit" : "Tambah ke favorit"}
-                      aria-pressed={isFavorited}
-                    >
-                      <Heart
-                        className={cn(
-                          "h-5 w-5 transition-colors duration-200",
-                          isFavorited
-                            ? "fill-pink-500 text-pink-500"
-                            : "fill-none text-muted-foreground"
-                        )}
-                        aria-hidden="true"
-                      />
-                    </button>
                     <div className="relative mx-auto aspect-[5/5] w-[calc(100%-24px)] max-w-[400px] overflow-hidden md:aspect-[2/3] md:w-full md:max-w-none">
                       <BookCover
                         src={galleryImages[activeImageIndex]}
@@ -787,7 +792,7 @@ export default function BookDetailPage({ params }: BookDetailPageProps) {
           <section
             id="sinopsis-lengkap"
             aria-labelledby="full-desc-heading"
-            className="min-w-0 space-y-4 border-0 border-b border-border/70 bg-background px-1 pt-5 pb-6 shadow-none scroll-mt-24 sm:pt-6 lg:overflow-hidden lg:rounded-xl lg:border lg:border-border lg:bg-card lg:p-7 lg:shadow-xs"
+            className="min-w-0 space-y-4 border-0 border-b border-t border-border/70 bg-background px-1 pt-5 pb-6 shadow-none scroll-mt-24 sm:pt-6 lg:overflow-hidden lg:rounded-xl lg:border lg:border-border lg:bg-card lg:p-7 lg:shadow-xs"
           >
             <h2 id="full-desc-heading" className="text-base sm:text-lg font-bold text-foreground tracking-tight">
               SINOPSIS
